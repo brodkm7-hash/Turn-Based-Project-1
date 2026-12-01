@@ -43,8 +43,7 @@ public class BuffPotion : InventorySlotItem
         }
     }
 }
-/**
- * plan to do enemy weakness potion for future classes
- * start w/making class
- * /
+
+ //plan to do enemy weakness potion for future classes
+ //start w/making class
 
