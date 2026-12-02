@@ -14,6 +14,8 @@ public class EnemyUnit : Unit
     private Vector2 startingPos;
     private int selectedAttack;
     [SerializeField] private AudioClip clawSound;
+    public bool isDmgReduced;
+    public int lessenedValue;
     public override void Start()
     {
         base.Start();
@@ -22,7 +24,15 @@ public class EnemyUnit : Unit
         startingPos = transform.position;
         attackTypes.Add(0, meleeList);
         attackTypes.Add(1, rangedList);
+        lessenedValue = damageAmount;
+        WeaknessPotion.onDebuff += WeaknessPotion_onDebuff;
         Health.onDie += enemyDeath;
+    }
+
+    private void WeaknessPotion_onDebuff(int weaknessAmt)
+    {
+        lessenedValue = lessenedValue - weaknessAmt;
+        isDmgReduced = true;
     }
 
     public void clawAttackSound()
@@ -110,7 +120,15 @@ public class EnemyUnit : Unit
         if (GameState.Instance.EnemyPrefab != null)
         {
             GameObject playerRef = GameState.Instance.PlayerPrefab;
-            playerRef.GetComponent<PlayerUnit>().getHealthValue().dealDmg(damageAmount);
+            if (isDmgReduced == true)
+            {
+                playerRef.GetComponent<PlayerUnit>().getHealthValue().dealDmg(lessenedValue);
+                isDmgReduced = false;
+            }
+            else
+            {
+                playerRef.GetComponent<PlayerUnit>().getHealthValue().dealDmg(damageAmount);
+            }
             
         }
 
@@ -120,6 +138,7 @@ public class EnemyUnit : Unit
     {
         Health.onTakeDamage -= Health_onTakeDamage;
         Health.onDie -= enemyDeath;
+        WeaknessPotion.onDebuff -= WeaknessPotion_onDebuff;
     }
     private void enemyDeath(GameObject unitHp)
     {

@@ -5,7 +5,7 @@ public class ProjectileLauncher : MonoBehaviour
     [SerializeField] GameObject throwable;
     [SerializeField] Transform launchPoint;
     [SerializeField] float projectileSpd;
-    private AudioSource attackSound;
+    [SerializeField] private AudioSource attackSound;
 
 
     public void launchProjectile()

@@ -34,7 +34,7 @@ public class BuffPotion : InventorySlotItem
             playerU.GetComponent<PlayerUnit>().isDmgModified = true;
             playerU.GetComponent<PlayerUnit>().BuffDamage = buffAmt;
             Debug.Log("Amount dealing: " + playerU.GetComponent<PlayerUnit>().BuffDamage);
-            useUp();
+            useUp();     
             Debug.Log("Amount Left: " + amount.ToString());
         }
         else

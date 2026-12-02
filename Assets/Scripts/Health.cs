@@ -9,7 +9,8 @@ public class Health : MonoBehaviour
     private float MaxHealth = 10;
     [SerializeField]
     private float health;
-    public bool isDefeated => health == 0; 
+    public bool isDefeated => health == 0;
+    public bool isDmgReduced = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
